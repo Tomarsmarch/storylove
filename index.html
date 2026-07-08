@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Story Begins - 我们的故事开始了</title>
+    <!-- 引入外部顶级动画与样式库 (生产环境 CDN) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 电影级全屏光影与粒子背景 Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- 顶层全屏光斑滤镜（电影感灯光泄漏效果） -->
+    <div class="light-leak"></div>
+
+    <!-- 背景音乐控制按钮 -->
+    <div id="music-btn" class="music-btn playing">
+        <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </div>
+    <!-- 音乐文件，支持跨页面不断音（单页SPA架构） -->
+    <audio id="bgm" src="assets/Mayyyy.mp3" loop preload="auto"></audio>
+
+    <!-- 主滚动包裹器 -->
+    <main id="story-wrapper">
+        
+        <!-- SECTION 1: 电影开场 / 第一次见面 -->
+        <section class="screen hero" id="hero">
+            <div class="glass-panel hero-content">
+                <div class="avatar-wrapper">
+                    <!-- 宫崎骏治愈风月卡皮巴拉情侣头像插画占位，若未放置资产则自动优雅降级 -->
+                    <img src="assets/capybara.png" alt="Moon Capybara" class="hero-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23ffb7c5\'><circle cx=\'50\' cy=\'50\' r=\'40\'/><text x=\'50%27 y=\'55%27 font-size=\'30\' text-anchor=\'middle\'>🌙</text></svg>'">
+                </div>
+                <h1 class="title">Our Story Begins</h1>
+                <h2 class="subtitle">我们的故事开始了<br><span class="indo-sub">Kisah Kita Dimulai</span></h2>
+                
+                <div class="date-badge">
+                    <p class="date-text">2026.04.30</p>
+                    <p class="small-text">第一次见面 · Pertemuan Pertama</p>
+                </div>
+            </div>
+            
+            <div class="scroll-hint">
+                <p>Scroll Down / 向上滑动</p>
+                <div class="arrow"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 浪漫时间轴 -->
+        <section class="screen timeline-sec">
+            <div class="section-header">
+                <h2 class="section-title">Our Timeline<br><span>我们的故事时间轴</span></h2>
+            </div>
+            
+            <div class="timeline-container">
+                <!-- 节点 1 -->
+                <div class="timeline-item glass-panel">
+                    <div class="tl-dot"></div>
+                    <span class="tl-date">2026.04.30</span>
+                    <h3>初见 · Pertemuan Pertama</h3>
+                    <p class="para-zh">在那个温柔的四月，所有的光影都恰到好处。我们的眼神交汇，故事悄然拉开序幕。</p>
+                    <p class="para-id">Di bulan April yang lembut itu, semua cahaya terasa sempurna. Mata kita bertemu, dan kisah kita pun dimulai secara diam-diam.</p>
+                </div>
+
+                <!-- 节点 2 -->
+                <div class="timeline-item glass-panel">
+                    <div class="tl-dot"></div>
+                    <span class="tl-date">相知 · Melangkah Bersama</span>
+                    <h3>心动 · Detak Jantung</h3>
+                    <p class="para-zh">跨越语言与距离，屏幕两端的笑脸，变成了生命中最期待的风景。</p>
+                    <p class="para-id">Melampaui bahasa dan jarak, senyuman di kedua ujung layar menjadi pemandangan yang paling dinanti dalam hidup.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 电影级相册 -->
+        <section class="screen album-sec">
+            <div class="section-header">
+                <h2 class="section-title">Beautiful Memories<br><span>专属相册回顾</span></h2>
+                <p class="section-desc-id">Geser untuk melihat kenangan kita / 左右滑动翻阅</p>
+            </div>
+            
+            <!-- Swiper 卡片式高级相册组件 -->
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <!-- 照片 1 -->
+                    <div class="swiper-slide glass-panel">
+                        <div class="photo-card" style="background-image: url('assets/photo1.jpg'); background-color: rgba(255,255,255,0.05);">
+                            <!-- 优雅降级提示文字 -->
+                            <div class="img-fallback-text">请在 assets/ 中替换 photo1.jpg</div>
+                        </div>
+                        <p class="photo-caption">你的笑容 · Senyum Indahmu</p>
+                    </div>
+                    <!-- 照片 2 -->
+                    <div class="swiper-slide glass-panel">
+                        <div class="photo-card" style="background-image: url('assets/photo2.jpg'); background-color: rgba(255,255,255,0.05);">
+                            <div class="img-fallback-text">请在 assets/ 中替换 photo2.jpg</div>
+                        </div>
+                        <p class="photo-caption">在一起的时光 · Saat Bersama</p>
+                    </div>
+                    <!-- 照片 3 -->
+                    <div class="swiper-slide glass-panel">
+                        <div class="photo-card" style="background-image: url('assets/photo3.jpg'); background-color: rgba(255,255,255,0.05);">
+                            <div class="img-fallback-text">请在 assets/ 中替换 photo3.jpg</div>
+                        </div>
+                        <p class="photo-caption">未来的期许 · Harapan Masa Depan</p>
+                    </div>
+                </div>
+                <!-- 分页器 -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: 温暖留言板与永恒结尾 -->
+        <section class="screen message-sec">
+            <div class="glass-panel message-box">
+                <h3 class="msg-title">致 Melani<br><span>Untuk Melani</span></h3>
+                
+                <div class="msg-content">
+                    <p class="msg-text-zh">未来的路，我想和你一起走。不管是璀璨的星空，还是飘落的樱花，都将是我们爱情的见证。无论距离多远，我的心一直都在你身边。</p>
+                    <div class="divider"></div>
+                    <p class="msg-text-id">Aku ingin berjalan bersamamu di masa depan. Baik langit berbintang yang cerah maupun bunga sakura yang berguguran akan menjadi saksi cinta kita. Tak peduli seberapa jauh jaraknya, hatiku selalu ada di sisimu.</p>
+                </div>
+
+                <div class="love-forever-container">
+                    <div class="heart-pulse">💗</div>
+                    <h2 class="love-forever-text">Love Forever</h2>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Swiper 核心 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <!-- 自定义业务引擎逻辑 -->
+    <script src="js/main.js"></script>
+</body>
+</html>
